@@ -1,65 +1,199 @@
-import Image from "next/image";
+import { profile } from "../data/profile";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-slate-950 text-slate-100">
+      <section className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-12 md:py-20">
+        <header className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8 shadow-2xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
+            Career OPS Portal
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+          <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
+            {profile.name}
+          </h1>
+
+          <p className="mt-4 max-w-4xl text-xl text-slate-300">
+            {profile.headline}
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-3 text-sm text-slate-300">
+            <span className="rounded-full bg-slate-800 px-4 py-2">
+              {profile.location}
+            </span>
+            <span className="rounded-full bg-slate-800 px-4 py-2">
+              {profile.email}
+            </span>
+            <span className="rounded-full bg-slate-800 px-4 py-2">
+              {profile.phone}
+            </span>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`mailto:${profile.email}`}
+              className="rounded-full bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
+            >
+              Contact Me
+            </a>
+            <a
+              href="/Ranjeet_Sateli_Azure_Engineer_Resume_Updated.docx"
+              className="rounded-full border border-slate-600 px-6 py-3 font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300"
+            >
+              Download Resume
+            </a>
+          </div>
+        </header>
+
+        <section className="grid gap-6 md:grid-cols-3">
+          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:col-span-2">
+            <h2 className="text-2xl font-bold">Professional Summary</h2>
+            <p className="mt-4 leading-8 text-slate-300">{profile.summary}</p>
+          </div>
+        <section className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+          <h2 className="text-2xl font-bold">Education</h2>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {profile.education.map((item) => (
+              <div
+                key={`${item.school}-${item.program}`}
+                className="rounded-2xl border border-slate-800 bg-slate-950 p-5"
+              >
+                <h3 className="text-lg font-bold text-slate-100">
+                  {item.program}
+                </h3>
+                <p className="mt-2 text-slate-300">{item.school}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+            <h2 className="text-2xl font-bold">Certifications</h2>
+            <ul className="mt-4 space-y-3 text-slate-300">
+              {profile.certifications.map((cert) => (
+                <li key={cert}>• {cert}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+          <h2 className="text-2xl font-bold">Target Roles</h2>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {profile.targetRoles.map((role) => (
+              <span
+                key={role}
+                className="rounded-full bg-cyan-400/10 px-4 py-2 text-cyan-300"
+              >
+                {role}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+          <h2 className="text-2xl font-bold">Core Skills</h2>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {profile.skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-slate-700 px-4 py-2 text-slate-300"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+          <h2 className="text-2xl font-bold">Impact Highlights</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {profile.achievements.map((item) => (
+              <div
+                key={item}
+                className="rounded-2xl border border-slate-800 bg-slate-950 p-5 text-slate-300"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+          <h2 className="text-2xl font-bold">Professional Experience</h2>
+
+          <div className="mt-6 space-y-5">
+            {profile.experience.map((job) => (
+              <article
+                key={`${job.company}-${job.title}`}
+                className="rounded-2xl border border-slate-800 bg-slate-950 p-6"
+              >
+                <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold">{job.title}</h3>
+                    <p className="mt-1 text-cyan-300">
+                      {job.company} · {job.location}
+                    </p>
+                  </div>
+                  <p className="text-sm font-semibold text-slate-400">
+                    {job.dates}
+                  </p>
+                </div>
+
+                <p className="mt-4 leading-7 text-slate-300">{job.summary}</p>
+
+                <ul className="mt-4 space-y-3 text-slate-300">
+                  {job.bullets.map((bullet) => (
+                    <li key={bullet} className="leading-7">
+                      • {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+          <h2 className="text-2xl font-bold">Selected Projects</h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {profile.projects.map((project) => (
+              <article
+                key={project.name}
+                className="rounded-2xl border border-slate-800 bg-slate-950 p-5"
+              >
+                <p className="text-sm font-semibold text-cyan-300">
+                  {project.company}
+                </p>
+                <h3 className="mt-2 text-xl font-bold">{project.name}</h3>
+                <p className="mt-3 leading-7 text-slate-300">
+                  {project.detail}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </section>
+    </main>
   );
-}
+}        <footer className="rounded-3xl border border-cyan-400/30 bg-cyan-400/10 p-8 text-center">
+          <h2 className="text-2xl font-bold">Open to Azure Infrastructure Roles</h2>
+          <p className="mx-auto mt-3 max-w-3xl leading-7 text-slate-300">
+            Available for Azure Engineer, Azure Administrator, Cloud Infrastructure Engineer,
+            Hybrid Infrastructure Specialist, and Azure Virtual Desktop roles across cloud,
+            hybrid, and Microsoft infrastructure environments.
+          </p>
+
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <a
+              href={`mailto:${profile.email}`}
+              className="rounded-full bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
+            >
+              Email Ranjeet
+            </a>
+            <a
+              href="/Ranjeet_Sateli_Azure_Engineer_Resume_Updated.docx"
+              className="rounded-full border border-cyan-400 px-6 py-3 font-semibold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950"
+            >
+              Download Resume
+            </a>
+          </div>
+        </footer>
