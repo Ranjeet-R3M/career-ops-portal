@@ -73,6 +73,12 @@ export const profile = {
       detail:
         "Delivered Entra Connect upgrades, RBAC access redesign, and Microsoft Defender rollout across enterprise infrastructure.",
     },
+    {
+      name: "On-Premises to Azure Migration",
+      company: "Alberta Energy Regulator (AER)",
+      detail:
+        "Led the migration of on-premises workloads to Azure and helped design the Azure landing zone by organizing management groups and subscriptions.",
+    },
   ],  experience: [
     {
       title: "Azure Cloud & Infrastructure Consultant",
