@@ -154,7 +154,7 @@ export default function Home() {
         </section>
         <section className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
           <h2 className="text-2xl font-bold">Selected Projects</h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
             {profile.projects.map((project) => (
               <article
                 key={project.name}
