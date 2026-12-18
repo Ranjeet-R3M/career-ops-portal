@@ -8,7 +8,7 @@ export const profile = {
   linkedin: "LinkedIn",
   github: "GitHub",
   summary:
-    "Azure Engineer and Hybrid Infrastructure Specialist with 10+ years of IT experience, including 5+ years delivering Azure cloud operations, migrations, automation, security, and production stabilization across energy, MSP, and regulated enterprise environments. Hands-on across Azure IaaS/PaaS, Entra ID, Azure Virtual Desktop, Active Directory, hybrid networking, Windows Server, VMware/Hyper-V, backup/DR, Azure Site Recovery, Azure Landing Zones, cost management, monitoring, and Tier-3 incident recovery. Proven impact across 1,900+ secured servers, 480+ AVD users, 45 TB cloud storage migration, and large-scale Azure migration programs.",
+    "Azure Engineer and Hybrid Infrastructure Specialist with 10+ years of IT experience, including 7+ years delivering Azure cloud operations, migrations, automation, security, and production stabilization across energy, MSP, and regulated enterprise environments. Hands-on across Azure IaaS/PaaS, Entra ID, Azure Virtual Desktop, Active Directory, hybrid networking, Windows Server, VMware/Hyper-V, backup/DR, Azure Site Recovery, Azure Landing Zones, cost management, monitoring, and Tier-3 incident recovery. Proven impact across 1,900+ secured servers, 480+ AVD users, 45 TB cloud storage migration, and large-scale Azure migration programs.",
   targetRoles: [
     "Azure Engineer",
     "Azure Administrator",
